@@ -30,3 +30,5 @@ scripts/deleted/
 
 # vscode setting folder
 .vscode/settings.json
+# Local Netlify folder
+.netlify
