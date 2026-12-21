@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenya Research Approvals Roadmap | Veritas GRC</title>
+<meta name="description" content="A step-by-step roadmap of research ethics and regulatory approvals in Kenya: ISERC review, NACOSTI licensing, PPB clinical trial authorisation, data protection and sample export. A Veritas GRC guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a field guide. Sticky section nav, a pathway picker that filters one numbered approval route, then reference tables. */
+:root{
+  --bg:#f4f6f5;
+  --surface:#ffffff;
+  --ink:#14211e;
+  --muted:#53625e;
+  --line:#d6dedb;
+  --accent:#0d6b5c;      /* deep acacia green */
+  --accent-soft:#e1efeb;
+  --flag:#b5651d;        /* murram ochre for warnings / changes */
+  --flag-soft:#f8ebde;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1715; --surface:#16211e; --ink:#e3ece9; --muted:#9fb0ab; --line:#2b3a36;
+    --accent:#5cc4ae; --accent-soft:#1c332d; --flag:#e3a061; --flag-soft:#33261a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1715; --surface:#16211e; --ink:#e3ece9; --muted:#9fb0ab; --line:#2b3a36;
+  --accent:#5cc4ae; --accent-soft:#1c332d; --flag:#e3a061; --flag-soft:#33261a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,2.9rem)}
+h2{font-size:1.75rem}
+h3{font-size:1.15rem;font-family:var(--body);font-weight:600}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.prose{max-width:68ch}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px 18px;align-items:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;white-space:nowrap}
+nav.top strong{font-family:var(--display);font-size:1.05rem;margin-right:8px}
+nav.top a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav.top a:hover{color:var(--accent)}
+
+header.hero{padding:48px 0 32px;display:grid;gap:16px}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.chip.flag{background:var(--flag-soft);color:var(--flag)}
+
+section{padding:40px 0;border-top:1px solid var(--line)}
+section > .wrap{display:grid;gap:20px}
+
+/* picker */
+.picker{display:flex;flex-wrap:wrap;gap:8px}
+.picker button{font:500 .9rem var(--body);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.picker button:hover{border-color:var(--accent)}
+.picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.pathnote{color:var(--muted);font-size:.95rem}
+
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:step}
+ol.steps li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+ol.steps li[hidden]{display:none}
+ol.steps li::before{content:counter(step);font:600 1.1rem/1 var(--display);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.step-body{display:grid;gap:8px;min-width:0}
+.step-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.who{font:500 .78rem var(--mono);color:var(--muted)}
+.step-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.fact b{color:var(--ink);font-weight:600}
+.callout{border-left:3px solid var(--flag);background:var(--flag-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:.94rem}
+.callout.info{border-color:var(--accent);background:var(--accent-soft)}
+
+/* cards */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.card .abbr{font:500 .78rem var(--mono);color:var(--accent)}
+.card p{font-size:.94rem;color:var(--muted)}
+.card a{font-size:.9rem;word-break:break-word}
+
+/* tables */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:.82rem;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* checklist */
+.check{display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.check label.done span{color:var(--muted);text-decoration:line-through}
+.progress{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--muted)}
+.bar{flex:1;max-width:320px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.btn{font:500 .88rem var(--body);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+
+ol.src{margin:0;padding-left:20px;display:grid;gap:6px;font-size:.92rem}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+@media (max-width:480px){ol.steps li{grid-template-columns:1fr}}
+/* Veritas GRC site chrome */
+.site{background:var(--ink);color:var(--bg)}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:14px;padding-bottom:14px}
+.brand{font:600 1.25rem/1 var(--display);color:var(--bg);text-decoration:none}
+.brand small{display:block;font:400 .72rem/1.4 var(--body);opacity:.75;margin-top:2px}
+.site ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.site ul a{color:var(--bg);text-decoration:none;font-size:.92rem;opacity:.85}
+.site ul a:hover,.site ul a[aria-current]{opacity:1;text-decoration:underline}
+.site .cta{background:var(--accent);color:#fff;opacity:1;padding:7px 14px;border-radius:8px;font-weight:500}
+.cta-band{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:10px}
+.cta-band a.btn{justify-self:start;text-decoration:none;background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.site-foot{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.site-foot h3{font-size:.95rem;margin-bottom:6px;color:var(--ink)}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.site-foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">Veritas GRC<small>Advancing Integrity in Clinical Research</small></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/guides" aria-current="page">Guides</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a class="cta" href="/contact">Contact Us →</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <strong>Kenya Approvals Roadmap</strong>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#regulators">Who approves</a>
+    <a href="#fees">Fees &amp; timelines</a>
+    <a href="#laws">Legal framework</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#watch">What's changing</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap" style="display:grid;gap:16px">
+    <span class="eyebrow">Veritas GRC Guides · Kenya</span>
+    <h1>Getting research approved in Kenya: a roadmap</h1>
+    <p class="lede prose">The approvals, permits and ongoing duties a study needs before and during fieldwork in Kenya, from ethics review to the NACOSTI licence, Pharmacy and Poisons Board authorisation, data protection and sample export. Pick your study type to see your route.</p>
+    <div class="meta">
+      <span class="chip">Checked against sources: 21 Dec 2026</span>
+      <span class="chip flag">New NACOSTI fees from 1 Oct 2026</span>
+      <span class="chip flag">PPB trial guidelines Rev. 6 (June 2026)</span>
+    </div>
+  </div>
+</header>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div style="display:grid;gap:8px">
+      <h2>Your approval route</h2>
+      <p class="prose" style="color:var(--muted)">Steps run roughly in this order. Ethics approval from an accredited committee comes first because NACOSTI and the Pharmacy and Poisons Board both ask for it.</p>
+    </div>
+    <div class="picker" role="group" aria-label="Study type">
+      <button type="button" data-path="social" aria-pressed="false">Social / behavioural</button>
+      <button type="button" data-path="obs" aria-pressed="true">Observational health study</button>
+      <button type="button" data-path="samples" aria-pressed="false">Human samples, incl. export</button>
+      <button type="button" data-path="trial" aria-pressed="false">Clinical trial</button>
+      <button type="button" data-path="bio" aria-pressed="false">Genetic resources / biodiversity</button>
+      <button type="button" data-path="gmo" aria-pressed="false">GMOs</button>
+      <button type="button" data-path="all" aria-pressed="false">Show every step</button>
+    </div>
+    <p class="pathnote" id="pathnote" aria-live="polite"></p>
+
+    <ol class="steps" id="steps">
+      <li data-paths="social obs samples trial bio gmo">
+        <div class="step-body">
+          <div class="step-head"><h3>Secure a home institution and affiliation</h3><span class="who">Your institution · Kenyan host</span></div>
+          <p>Get an introduction letter from your university or employer. Non-Kenyan researchers also need an affiliation letter from a Kenyan institution before applying for a licence, and this often takes the longest.</p>
+          <div class="facts"><span class="fact"><b>Who:</b> foreign researchers must</span><span class="fact"><b>Tip:</b> start months ahead</span></div>
+        </div>
+      </li>
+
+      <li data-paths="social obs samples trial bio gmo">
+        <div class="step-body">
+          <div class="step-head"><h3>Ethics approval from an accredited ISERC</h3><span class="who">Institutional Scientific &amp; Ethics Review Committee</span></div>
+          <p>Only committees accredited by NACOSTI can review research in Kenya. Approval from an unaccredited committee, including a foreign IRB alone, does not count for the licence.</p>
+          <ul>
+            <li>Check the committee is on NACOSTI's current accredited list.</li>
+            <li>Children are anyone under 18. Parents or guardians consent, and children above 7 give assent. A child's refusal is respected.</li>
+            <li>Consent forms must say how samples will be stored and whether they will be exported.</li>
+            <li>Fees and review timelines differ by committee. KEMRI SERU and KNH-UoN ERC publish theirs.</li>
+          </ul>
+          <div class="facts"><span class="fact"><b>Renew:</b> yearly continuing review (typical)</span><span class="fact"><b>Guide:</b> NACOSTI biomedical ethics guidelines</span></div>
+        </div>
+      </li>
+
+      <li data-paths="trial">
+        <div class="step-body">
+          <div class="step-head"><h3>Clinical trial authorisation from the PPB</h3><span class="who">Pharmacy and Poisons Board · Expert Committee on Clinical Trials</span></div>
+          <p>Every phase I–IV trial of a health product needs Pharmacy and Poisons Board approval, applied for through the PPB online portal. Ethics approval currently comes first, and the two reviews do not yet run in parallel.</p>
+          <ul>
+            <li>Fee: USD 1,000 (non-refundable). Screening ~5 days, then a PPB target of 30 working days.</li>
+            <li>Participant insurance from an IRA-registered insurer, plus indemnity cover for the PI, investigators and study pharmacist.</li>
+            <li>Register the trial on the PPB registry <em>and</em> the Pan African Clinical Trials Registry (PACTR).</li>
+            <li>Import investigational product with a permit through Kenya TradeNet.</li>
+            <li>Plan post-trial access to a successful product, especially for phase III.</li>
+          </ul>
+          <div class="facts"><span class="fact"><b>Rules:</b> Clinical Trials Rules 2022</span><span class="fact"><b>Guidelines:</b> Rev. 6, June 2026</span><span class="fact"><b>Renew:</b> apply ≥6 weeks before expiry</span></div>
+        </div>
+      </li>
+
+      <li data-paths="bio">
+        <div class="step-body">
+          <div class="step-head"><h3>Access permit for genetic and biological resources</h3><span class="who">NEMA · lead agencies (e.g. KWS)</span></div>
+          <p>Work that accesses Kenya's genetic resources (plants, animals, microbes, or traditional knowledge) needs a NEMA access permit under the 2025 access and benefit-sharing regulations, applied for on NEMA's ABS portal.</p>
+          <ul>
+            <li>Prior informed consent (PIC) from the provider or community.</li>
+            <li>Mutually agreed terms (MAT) covering benefit sharing.</li>
+            <li>A material transfer agreement (MTA) for anything leaving the country.</li>
+            <li>Wildlife work also goes through KWS / WRTI research approval.</li>
+          </ul>
+          <div class="facts"><span class="fact"><b>Law:</b> EMCA (Cap. 387) ABS Regulations 2025</span></div>
+        </div>
+      </li>
+
+      <li data-paths="gmo">
+        <div class="step-body">
+          <div class="step-head"><h3>Biosafety approval for GMO work</h3><span class="who">National Biosafety Authority (NBA)</span></div>
+          <p>Any activity involving genetically modified organisms needs written NBA approval first. That includes contained-use lab work, confined field trials, and GM vaccine or pharmaceutical research. Ongoing work without approval must be regularised.</p>
+          <div class="facts"><span class="fact"><b>Law:</b> Biosafety Act 2009, s.18(1)</span><span class="fact"><b>Regs:</b> Contained Use 2011</span></div>
+        </div>
+      </li>
+
+      <li data-paths="social obs samples trial bio gmo">
+        <div class="step-body">
+          <div class="step-head"><h3>NACOSTI research licence</h3><span class="who">National Commission for Science, Technology and Innovation</span></div>
+          <p>Everyone doing research in Kenya needs a licence, applied for through RIMS at <a href="https://research-portal.nacosti.go.ke/">research-portal.nacosti.go.ke</a> and paid through eCitizen.</p>
+          <ul>
+            <li>Upload: photo, ID or passport, intro letter, affiliation letter (foreign), grant letter if funded, ISERC approval, proposal, and PPB approval for trials. Add PIC, MAT and MTA documents if genetic material is involved.</li>
+            <li>Valid one year, for the stated research, sites and period. Not transferable.</li>
+            <li>Renew at least 30 days before expiry with a progress report.</li>
+            <li>A licence does not replace any other permit, and does not authorise moving samples abroad.</li>
+          </ul>
+          <div class="facts"><span class="fact"><b>Target:</b> 30 days if complete</span><span class="fact"><b>Fees:</b> <a href="#fees">see table</a></span></div>
+        </div>
+      </li>
+
+      <li data-paths="obs samples trial">
+        <div class="step-body">
+          <div class="step-head"><h3>Data protection compliance</h3><span class="who">Office of the Data Protection Commissioner (ODPC) · Digital Health Agency</span></div>
+          <p>Health data is sensitive personal data under the Data Protection Act 2019. The study sponsor or institution, acting as data controller, must handle it lawfully.</p>
+          <ul>
+            <li>Confirm your institution is registered with the ODPC. Registration is mandatory for organisations with 10 or more staff or turnover of KES 5 million or more, and certificates last 2 years.</li>
+            <li>Run a data protection impact assessment (DPIA) for high-risk processing such as large health datasets.</li>
+            <li>Get consent that is express, specific and withdrawable, with guardian consent for children.</li>
+            <li>Before transferring data outside Kenya, put safeguards in place or get consent.</li>
+            <li>Using routine health records? Check the Digital Health Act 2023 rules on secondary use of health data.</li>
+          </ul>
+          <div class="facts"><span class="fact"><b>Law:</b> DPA 2019 (Cap. 411C) + 2021 Regs</span></div>
+        </div>
+      </li>
+
+      <li data-paths="samples trial">
+        <div class="step-body">
+          <div class="step-head"><h3>Material transfer for sample export</h3><span class="who">NACOSTI · your ISERC · courier / permits</span></div>
+          <p>Shipping human biological material out of Kenya needs an approved material transfer agreement, as set out in NACOSTI's Guidelines for Material Transfer. Your research licence alone does not cover it.</p>
+          <ul>
+            <li>Use NACOSTI's MTA template and its schedules: what material, how much, and for what purpose.</li>
+            <li>Your ISERC must have approved export and storage, and the consent form must cover them.</li>
+            <li>Storing samples beyond the study, or using them in new work, usually needs fresh ethics approval.</li>
+          </ul>
+          <div class="callout">Unauthorised export of human samples has been in the news (May 2026). Expect close scrutiny of MTAs and shipping papers.</div>
+        </div>
+      </li>
+
+      <li data-paths="social obs samples trial bio gmo">
+        <div class="step-body">
+          <div class="step-head"><h3>Notify local authorities before fieldwork</h3><span class="who">County Commissioner · County Director of Education / Health</span></div>
+          <p>Licence conditions generally require you to report to the county authorities where you'll work before starting. Schools need the County Director of Education; health facilities need county health department and facility approval.</p>
+          <div class="facts"><span class="fact"><b>Check:</b> the conditions printed on your licence</span></div>
+        </div>
+      </li>
+
+      <li data-paths="social obs samples trial bio gmo">
+        <div class="step-body">
+          <div class="step-head"><h3>Keep approvals alive and close out</h3><span class="who">All bodies above</span></div>
+          <ul>
+            <li>Submit amendments to the ISERC (and the PPB for trials) before making protocol changes.</li>
+            <li>Renew the NACOSTI licence each year, and get continuing ethics review.</li>
+            <li class="trial-only">Trials: report fatal or life-threatening SUSARs within 7 days (full report within 8 more days) and other SUSARs within 15 days, all through PvERS. Submit an annual safety report to the PPB.</li>
+            <li>Submit final reports or results to the ISERC and NACOSTI as your licence conditions require.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="regulators">
+  <div class="wrap">
+    <h2>Who approves what</h2>
+    <div class="grid">
+      <div class="card"><span class="abbr">NACOSTI</span><h3>National Commission for Science, Technology and Innovation</h3><p>Issues research licences, accredits ethics committees, and authorises material transfer. Set up under the STI Act 2013 (Cap. 511).</p><a href="https://research-portal.nacosti.go.ke/">research-portal.nacosti.go.ke</a></div>
+      <div class="card"><span class="abbr">NSEC</span><h3>National Scientific and Ethics Committee</h3><p>Advises NACOSTI on research ethics, reviews ISERC accreditation applications and monitors committees. Previously the National Bioethics Committee, renamed and expanded in Nov 2021.</p><a href="https://nsers.nacosti.go.ke/">nsers.nacosti.go.ke</a> · nsec@nacosti.go.ke</div>
+      <div class="card"><span class="abbr">ISERCs</span><h3>Accredited ethics committees</h3><p>Based in universities, hospitals and research institutes (e.g. KEMRI SERU, KNH-UoN ERC, MTRH/MU IREC, AKU ISERC). Accreditation lasts 3 years, and committees file annual reports by 31 July.</p><a href="https://www.nacosti.go.ke/accredited-isercs-in-kenya/">Accredited ISERC list</a></div>
+      <div class="card"><span class="abbr">PPB · ECCT</span><h3>Pharmacy and Poisons Board</h3><p>Authorises and inspects clinical trials of health products, handles investigational product import, and receives safety reports through PvERS.</p><a href="https://www.pharmacyboardkenya.org/">pharmacyboardkenya.org</a> · cta@pharmacyboardkenya.org</div>
+      <div class="card"><span class="abbr">ODPC</span><h3>Office of the Data Protection Commissioner</h3><p>Registers data controllers and processors, reviews DPIAs, and enforces the Data Protection Act. Has issued a sector guidance note for health.</p><a href="https://www.odpc.go.ke/">odpc.go.ke</a></div>
+      <div class="card"><span class="abbr">DHA</span><h3>Digital Health Agency</h3><p>Custodian of health data in the national health information system under the Digital Health Act 2023, which includes secondary use of health data.</p></div>
+      <div class="card"><span class="abbr">NEMA · KWS</span><h3>Access to genetic resources</h3><p>NEMA issues access permits under the 2025 ABS regulations. KWS and WRTI handle wildlife research and MTAs for wildlife material.</p><a href="https://abs.nema.go.ke/">abs.nema.go.ke</a></div>
+      <div class="card"><span class="abbr">NBA</span><h3>National Biosafety Authority</h3><p>Approves all GMO activities, including research, under the Biosafety Act 2009.</p><a href="https://www.biosafetykenya.go.ke/">biosafetykenya.go.ke</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="fees">
+  <div class="wrap">
+    <h2>Fees and timelines</h2>
+    <p class="prose" style="color:var(--muted)">NACOSTI's fees under Legal Notice No. 160 of 2026, in force from 1 October 2026. Applications filed before that date stay on the old rates. Always confirm the amount on the portal at payment.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>NACOSTI licence · Kenyan &amp; EAC citizens</th><th>Old fee</th><th>Standard (new)</th><th>Expedited (new)</th></tr></thead>
+        <tbody>
+          <tr><td>Diploma student</td><td class="num">KES 100</td><td class="num">KES 1,000</td><td class="num">KES 1,500</td></tr>
+          <tr><td>Undergraduate degree</td><td class="num">KES 100</td><td class="num">KES 2,000</td><td class="num">KES 3,000</td></tr>
+          <tr><td>Postgraduate diploma</td><td class="num">n/a</td><td class="num">KES 3,000</td><td class="num">KES 5,000</td></tr>
+          <tr><td>Masters</td><td class="num">KES 1,000</td><td class="num">KES 6,000</td><td class="num">KES 8,000</td></tr>
+          <tr><td>PhD</td><td class="num">KES 2,000</td><td class="num">KES 10,000</td><td class="num">KES 15,000</td></tr>
+          <tr><td>Post-doctoral / individual researcher</td><td class="num">KES 5,000</td><td class="num">KES 15,000</td><td class="num">KES 20,000</td></tr>
+          <tr><td>Research institution</td><td class="num">KES 10,000–20,000</td><td class="num">KES 30,000</td><td class="num">KES 50,000</td></tr>
+          <tr><td>Company</td><td class="num">KES 20,000</td><td class="num">KES 50,000</td><td class="num">KES 70,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">Outside the EAC: Masters USD 400 (USD 500 expedited), and clinical trials USD 1,000 for the NACOSTI licence. All fees are non-refundable. NACOSTI has said renewals will be charged at a reduced rate; confirm the renewal amount on the portal.</div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Step</th><th>Published target or typical time</th><th>Validity / renewal</th></tr></thead>
+        <tbody>
+          <tr><td>ISERC review</td><td>Varies by committee. Check its SOPs.</td><td>Usually 1 year, then continuing review</td></tr>
+          <tr><td>PPB trial authorisation</td><td class="num">~5 days screening + 30 working days</td><td>Renew ≥6 weeks before expiry</td></tr>
+          <tr><td>NACOSTI licence</td><td class="num">30 days if complete</td><td>1 year · renew ≥30 days before expiry</td></tr>
+          <tr><td>ODPC registration</td><td class="num">Certificate within ~14 days</td><td class="num">2 years</td></tr>
+          <tr><td>ISERC accreditation (for committees)</td><td>—</td><td>3 years · renew 6 months before expiry</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pathnote">Realistic planning: for a foreign-led or multi-site study, the affiliation letter and ethics review usually take the longest. Plan in months, not weeks.</p>
+  </div>
+</section>
+
+<section id="laws">
+  <div class="wrap">
+    <h2>Legal framework</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Instrument</th><th>What it governs</th></tr></thead>
+        <tbody>
+          <tr><td>Constitution of Kenya 2010, Art. 31</td><td>Right to privacy</td></tr>
+          <tr><td>Science, Technology and Innovation Act 2013 (Cap. 511) and STI Regulations 2014</td><td>Research licensing, NACOSTI, ethics committee accreditation</td></tr>
+          <tr><td>NACOSTI Guidelines for Ethical Conduct of Biomedical Research Involving Human Participants</td><td>Consent, vulnerable groups, biobanking, secondary use of samples</td></tr>
+          <tr><td>Guidelines for Accreditation of ISERCs (2021, updated 2026)</td><td>Ethics committee composition, SOPs, accreditation</td></tr>
+          <tr><td>NACOSTI Guidelines for Material Transfer (2021)</td><td>MTA template and how biological material transfers are authorised</td></tr>
+          <tr><td>Pharmacy and Poisons Act (Cap. 244), Clinical Trials Rules 2022 (LN 95)</td><td>Clinical trial authorisation and oversight</td></tr>
+          <tr><td>PPB Guidelines for Conduct of Clinical Trials, Rev. 6 (June 2026); Public Health Emergency and GCP Inspection guidelines (June 2026)</td><td>Application content, safety reporting, inspections</td></tr>
+          <tr><td>Health Act 2017</td><td>Overall health sector framework</td></tr>
+          <tr><td>Data Protection Act 2019 (Cap. 411C) and 2021 Regulations</td><td>Sensitive health data, registration, DPIAs, cross-border transfer, research exemption (s.53)</td></tr>
+          <tr><td>Digital Health Act 2023 and 2025 regulations</td><td>Health information systems, secondary use of health data</td></tr>
+          <tr><td>EMCA (Cap. 387) Access to Biological Resources &amp; Benefit Sharing Regulations 2025</td><td>Access permits, PIC, MAT, MTA</td></tr>
+          <tr><td>Biosafety Act 2009</td><td>GMO research and use</td></tr>
+          <tr><td>Prevention of Cruelty to Animals Act (Cap. 360)</td><td>Animal welfare in research; institutional animal care committees apply it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="wrap">
+    <div style="display:grid;gap:8px">
+      <h2>Pre-fieldwork checklist</h2>
+      <div class="progress"><div class="bar"><i id="barfill"></i></div><span id="count">0 of 0 done</span><button class="btn" id="reset" type="button">Clear ticks</button></div>
+      <p class="pathnote">Ticks are saved in this browser only.</p>
+    </div>
+    <div class="check" id="checks"></div>
+  </div>
+</section>
+
+<section id="watch">
+  <div class="wrap">
+    <h2>What's changing</h2>
+    <div class="grid">
+      <div class="card"><span class="abbr">Fees · Oct 2026</span><h3>NACOSTI fee rise</h3><p>The first fee increase in 17 years took effect on 1 October 2026, with a new expedited option. In November the National Assembly's Committee on Delegated Legislation backed the amendment regulations while urging the government to weigh students' costs.</p></div>
+      <div class="card"><span class="abbr">Planned · TRACE</span><h3>Parallel ethics and regulatory review</h3><p>Under the TRACE project, Kenya plans for ethics committees and the PPB to review trials at the same time, with a target of under 60 days. For now, assume reviews run one after the other.</p></div>
+      <div class="card"><span class="abbr">June 2026</span><h3>New PPB guidelines</h3><p>Clinical trial guidelines Rev. 6, plus revised public-health-emergency and GCP inspection guidelines, all from June 2026. Use the current portal attachment list.</p></div>
+      <div class="card"><span class="abbr">Caution</span><h3>Use the official portals</h3><p>NACOSTI's main website was reported compromised in 2026. Apply only through research-portal.nacosti.go.ke or eCitizen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Need help getting your study approved?</h2>
+      <p class="prose">Veritas GRC Ethics supports investigators and sponsors with ethics committee submissions, regulatory alignment and approval planning for studies in Kenya.</p>
+      <a class="btn" href="/contact">Talk to Veritas GRC</a>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ol class="src">
+      <li><a href="https://www.nacosti.go.ke/faqs/">NACOSTI: Research licence FAQs</a></li>
+      <li><a href="https://rims.nacosti.go.ke/">NACOSTI RIMS: Application for a research licence</a></li>
+      <li><a href="https://www.riotimesonline.com/nacosti-research-licence-fees-kenya-2026/">Rio Times: NACOSTI fees under Legal Notice 160 of 2026</a></li>
+      <li><a href="https://nation.africa/kenya/news/researchers-to-pay-more-for-nacosti-licenses-from-october-5591696">Nation: Researchers to pay more for NACOSTI licences from October</a></li>
+      <li><a href="https://capitalfm.africa/university-students-face-higher-research-licensing-fees-under-proposed-changes/">Capital FM: Committee on Delegated Legislation backs fee changes (Nov 2026)</a></li>
+      <li><a href="https://citizen.digital/article/students-to-pay-more-for-research-licence-as-kenya-raises-nacosti-fees-n390191">Citizen Digital: Students to pay more for research licence (Sept 2026)</a></li>
+      <li><a href="https://nsers.nacosti.go.ke/">NACOSTI: National Scientific and Ethics Review System</a></li>
+      <li><a href="https://www.nacosti.go.ke/nacosti/Docs/2026/GUIDELINES%20FOR%20ACCREDITATION%20OF%20INSTITUTIONAL%20SCIENTIFIC%20AND%20ETHICS%20REVIEW%20COMMITTEES%20IN%20KENYA.pdf">NACOSTI: Guidelines for Accreditation of ISERCs (2026)</a></li>
+      <li><a href="https://nsers.nacosti.go.ke/wp-content/uploads/2026/08/Guidelines-for-Conduct-of-Biomedical-Research.pdf">NACOSTI: Guidelines for Ethical Conduct of Biomedical Research</a></li>
+      <li><a href="https://www.nacosti.go.ke/nacosti/Docs/2021/Guideline%20for%20Material%20Transfer.pdf">NACOSTI: Guidelines for Material Transfer (2021)</a></li>
+      <li><a href="https://clinregs.niaid.nih.gov/country/kenya">NIH ClinRegs: Kenya profile</a></li>
+      <li><a href="https://new.kenyalaw.org/akn/ke/act/ln/2022/95/eng%402022-12-31">Kenya Law: Pharmacy and Poisons (Conduct of Clinical Trials) Rules, LN 95 of 2022</a></li>
+      <li><a href="https://peopledaily.digital/insights/kenyas-push-to-cut-clinical-trial-delays-signals-new-era-for-medical-research-in-africa/amp">People Daily: Kenya joins TRACE (May 2026)</a></li>
+      <li><a href="https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf">ODPC: Data Protection Act 2019</a></li>
+      <li><a href="https://www.clydeco.com/en/insights/2025/01/critical-update-for-healthcare-providers-in-kenya">Clyde &amp; Co: ODPC registration thresholds</a></li>
+      <li><a href="https://new.kenyalaw.org/akn/ke/act/2023/15/eng@2023-11-24">Kenya Law: Digital Health Act 2023</a></li>
+      <li><a href="https://leap.unep.org/en/countries/ke/national-legislation/environmental-management-and-coordination-access-biological">UNEP LEAP: EMCA ABS Regulations 2025</a></li>
+      <li><a href="https://gaa.go.ke/sites/default/files/2024-10/The%20National%20Biosafety%20Authority%20Public%20Notice%20to%20the%20Public%20on%20Activities%20Involving%20Genetically%20Modified%20Organisms%20%28GMOs%29.pdf">NBA: Public notice on GMO activities</a></li>
+      <li><a href="https://standardmedia.co.ke/business/amp/national/article/2001547365/revealed-ring-buying-human-blood-stool-and-urine-for-export">The Standard: Human sample export investigation (May 2026)</a></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:grid;gap:24px">
+    <div class="site-foot">
+      <div><h3>Veritas GRC</h3><p>Clinical research governance and compliance, Kenya.</p></div>
+      <div><h3>Information</h3><ul><li><a href="/">Home</a></li><li><a href="/about">About Us</a></li><li><a href="/research">Research</a></li><li><a href="/guides">Guides</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="/services">Veritas GRC Ethics</a></li><li><a href="/services">Veritas GRC Academy</a></li><li><a href="/services">Veritas GRC Audits</a></li><li><a href="/services">Veritas GRC Analytics</a></li><li><a href="/services">Veritas GRC Digital</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="/contact">Contact us</a></li></ul></div>
+    </div>
+    <p class="prose">This roadmap is a planning guide, not legal advice. Requirements change, and individual committees and counties add their own. Confirm each step with the issuing body before you rely on it.</p>
+    <p>© 2026 Veritas GRC</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var labels={social:"Social / behavioural",obs:"Observational health study",samples:"Human samples, incl. export",trial:"Clinical trial",bio:"Genetic resources / biodiversity",gmo:"GMOs",all:"All steps"};
+  var buttons=[].slice.call(document.querySelectorAll('.picker button'));
+  var steps=[].slice.call(document.querySelectorAll('#steps > li'));
+  var note=document.getElementById('pathnote');
+  function apply(p){
+    var n=0;
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.path===p));});
+    steps.forEach(function(li){
+      var show=p==='all'||li.dataset.paths.split(' ').indexOf(p)>-1;
+      li.hidden=!show; if(show)n++;
+      [].slice.call(li.querySelectorAll('.trial-only')).forEach(function(x){x.hidden=!(p==='trial'||p==='all');});
+    });
+    note.textContent=labels[p]+': '+n+' steps.'+(p==='all'?'':' Combine study types if more than one applies, for example a trial that exports samples.');
+    try{localStorage.setItem('ke-path',p);}catch(e){}
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.path);});});
+  var start='obs'; try{start=localStorage.getItem('ke-path')||'obs';}catch(e){}
+  if(!labels[start])start='obs';
+  apply(start);
+
+  var items=[
+    "Protocol, consent and assent forms finalised (English + Kiswahili / local language)",
+    "Kenyan institutional affiliation letter (if not Kenyan)",
+    "Ethics approval from a NACOSTI-accredited ISERC",
+    "PPB authorisation, insurance certificate and PACTR registration (trials)",
+    "NEMA access permit with PIC and MAT (genetic resources)",
+    "NBA approval (GMO work)",
+    "NACOSTI research licence downloaded from RIMS",
+    "Institution's ODPC registration confirmed; DPIA done if needed",
+    "NACOSTI-approved MTA (if exporting samples)",
+    "County Commissioner and county education/health offices notified",
+    "Facility or school permission letters in hand",
+    "Renewal dates in your calendar: ethics, NACOSTI, PPB"
+  ];
+  var box=document.getElementById('checks'), saved={};
+  try{saved=JSON.parse(localStorage.getItem('ke-checks')||'{}');}catch(e){saved={};}
+  items.forEach(function(t,i){
+    var id='chk'+i, l=document.createElement('label'); l.setAttribute('for',id);
+    var c=document.createElement('input'); c.type='checkbox'; c.id=id; c.checked=!!saved[i];
+    var s=document.createElement('span'); s.textContent=t;
+    l.appendChild(c); l.appendChild(s); box.appendChild(l);
+    c.addEventListener('change',function(){saved[i]=c.checked; persist();});
+  });
+  function persist(){
+    try{localStorage.setItem('ke-checks',JSON.stringify(saved));}catch(e){}
+    var boxes=[].slice.call(box.querySelectorAll('input')), d=0;
+    boxes.forEach(function(c){c.parentNode.classList.toggle('done',c.checked); if(c.checked)d++;});
+    document.getElementById('count').textContent=d+' of '+boxes.length+' done';
+    document.getElementById('barfill').style.width=(100*d/boxes.length)+'%';
+  }
+  document.getElementById('reset').addEventListener('click',function(){saved={};[].slice.call(box.querySelectorAll('input')).forEach(function(c){c.checked=false;});persist();});
+  persist();
+})();
+</script>
+</body>
+</html>
